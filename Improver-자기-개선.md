@@ -14,8 +14,10 @@ Survey 기준으로는 "bounded self-refinement + Improver 방법 수준의 재�
 참가자(+코딩 어시스턴트) ──매주 hook에 method 구현──▶ Improver agent (hooks/, 코드)
 Improver agent ──patch──▶ SQL agent (EVOLVE-BLOCK: prompt / code)
 Improver agent ──손잡이 값 수정안──▶ improver/incumbent.py (IMPROVER = {...})   ← 채택은 참가자
-고정 kernel: loop/*.py, evaluator/, scripts/test_eval.py, data/
+고정 kernel: loop/*.py, evaluator/, scripts/test_eval.py, data/, sql_agent/run.py, improver/incumbent.py
 ```
+
+고정 파일은 세 겹으로 지킵니다: 코딩 어시스턴트 차단(`.claude/settings.json`·`AGENTS.md`), 실행 전 `ruler-vN` tag 비교(다르면 `make round`·`make test`·`make meta-*`가 멈춤), round마다 남는 `anchors_sha`. 자세한 것은 [README §6](https://github.com/pko89403/rsi-study-starter#6-고정인-것과-자유인-것).
 
 ## 손잡이 계약 (`KNOBS`)
 
