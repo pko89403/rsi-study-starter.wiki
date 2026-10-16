@@ -1,6 +1,7 @@
 # 로컬 LM Studio
 
-기본 경로는 OpenRouter(provider 고정)입니다.
+기본 경로는 OpenRouter의 gpt-4.1-nano(provider 고정)입니다.
+로컬 LM Studio로 돌리면 모델 자체가 달라지므로(평가 조건 3), 결과는 "참고 실험"입니다. 결과 표 "전제 조건"에 "로컬 LM Studio, <모델>"을 적습니다.
 
 로컬 모델로 돌리면 양자화가 달라 점수가 몇 문제 다를 수 있습니다.
 결과 표 "전제 조건"에 "로컬 LM Studio, <모델 파일>"을 적습니다.
@@ -57,7 +58,7 @@ LLM_CONCURRENCY=1
 ## Improver만 다른 모델로 (참고 실험)
 
 Improver 모델 교체는 평가 조건 3을 바꾸는 일이라, 표에 넣으려면 전원이 함께 정합니다.
-혼자 비교해 보려면 `.env`에 `IMPROVER_LLM_*`를 더합니다. SQL agent는 그대로 Qwen2.5-7B입니다.
+혼자 비교해 보려면 `.env`에 `IMPROVER_LLM_*`를 더합니다. SQL agent는 `LLM_*` 설정 그대로입니다.
 
 ```bash
 IMPROVER_LLM_BASE_URL=http://localhost:1234/v1
