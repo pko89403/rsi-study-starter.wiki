@@ -9,5 +9,6 @@
 | [결과 표](결과-표) | 매주 채우는 6칸과 읽는 법 |
 | [설계 이유](설계-이유) | 과제·데이터·지표·모델·loop 규칙을 이렇게 정한 이유 |
 | [데이터 형식](데이터-형식) | 문제·pool·예측·patch·`rounds.jsonl` 형식, Spider 확인 결과 |
+| [데이터 구성](데이터-구성) | 3~8주차 담당자가 validation에 필요한 문제 유형을 적는 법 (`scripts/split_spec.yaml`), 후보 유형 표 |
 | [Improver 자기 개선](Improver-자기-개선) | RSI 층: 손잡이(KNOBS) 계약, `meta-propose` / `meta-eval` / `meta-adopt`, 판정 카드 읽는 법 |
 | [로컬 LM Studio](로컬-LM-Studio) | OpenRouter 대신 로컬 모델로 돌리는 법 (참고 실험) |
