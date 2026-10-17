@@ -83,7 +83,7 @@ meta-eval   challenger=7b95d7d0 (improver/challenger.py)  vs  incumbent=52cedce7
 | 라벨 | 뜻 | 기본 행동 |
 |---|---|---|
 | `ADOPT-RECOMMENDED` | 수정안이 통계적으로 낫고 유효성도 유지됨 | 채택 권고 |
-| `KEEP` | 차이를 확인할 수 없음. **대부분의 주가 여기서 끝납니다. 정상입니다** | 기존 유지. 그래도 채택하려면 `FORCE=1 REASON="..."` |
+| `KEEP` | 차이를 확인할 수 없음. 효과가 작은 수정안에서 자주 나옵니다. 다음 제안은 다른 손잡이를 시도합니다 | 기존 유지. 그래도 채택하려면 `FORCE=1 REASON="..."` |
 | `REJECT` | 수정안이 더 나쁘거나 유효 patch 비율이 떨어짐 | 채택 안 함 |
 | `NULL` | hook이 손잡이를 읽지 않음 | hook에 `ctx.improver` 읽는 줄을 넣는다 |
 | `COSMETIC` | 두 버전의 patch가 80% 이상 같음 | 손잡이가 실제 동작을 바꾸지 않음 |
