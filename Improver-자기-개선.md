@@ -17,7 +17,7 @@ Improver agent ──파라미터 값 수정안──▶ improver/incumbent.py (
 고정 kernel: loop/*.py, evaluator/, scripts/test_eval.py, data/, sql_agent/run.py, improver/incumbent.py
 ```
 
-고정 파일은 세 겹으로 지킵니다: 코딩 어시스턴트 차단(`.claude/settings.json`·`AGENTS.md`), 실행 전 `ruler-vN` tag 비교(다르면 `make round`·`make test`·`make meta-*`가 멈춤), round마다 남는 `anchors_sha`. 자세한 것은 [README §6](https://github.com/pko89403/rsi-study-starter#6-고정인-것과-자유인-것).
+고정 파일은 세 겹으로 지킵니다: 코딩 어시스턴트 차단(`.claude/settings.json`·`AGENTS.md`), 실행 전 `ruler-vN` tag 비교(다르면 `make round`·`make test`·`make meta-*`가 멈춤), round마다 남는 `anchors_sha`. 자세한 것은 [README §4](https://github.com/pko89403/rsi-study-starter#4-method를-넣는-법).
 
 ## 파라미터(KNOBS) 계약
 
@@ -72,7 +72,7 @@ def build_prompt(ctx):
 
 ```
 meta-eval   challenger=7b95d7d0 (improver/challenger.py)  vs  incumbent=52cedce7
-바꾼 손잡이  {'diagnose_n': 20}
+바꾼 파라미터  {'diagnose_n': 20}
 상황        서로 다른 상황 58개 / parent 4개   Improver 호출 232회
 1단계       같은 patch 12%   유효 patch I/C = 41/44   유효성 악화 p=0.820 [PASS]
 효과        평균 순증 차이 = +0.41   sign-flip p = 0.031 (기준 0.050, 이번 주 1번째 판정)
@@ -97,11 +97,11 @@ meta-eval   challenger=7b95d7d0 (improver/challenger.py)  vs  incumbent=52cedce7
 
 - `logs/improver_ledger.jsonl`: 모든 제안·판정·채택(FORCE 사유 포함). 결과 표 7번 칸의 근거입니다.
 - `rounds.jsonl`의 `improver_sha`: 그 round가 어느 파라미터 값으로 돌았는지.
-- 8주차: `git show <v0 commit>:improver/incumbent.py > improver/v0.py` 후 `make meta-eval FILE=improver/v0.py SEED=9000`.
+- 8주차: `make meta-eval FILE=improver/v0.py SEED=9000`. `improver/v0.py`는 처음 방법(파라미터 기본값)이고 repo에 들어 있습니다.
   v0가 수정안 자리에 들어가므로, `REJECT`면 지금 Improver가 v0보다 낫다는 뜻이고 `KEEP`이면 차이가 없다는 뜻입니다. 차이가 없어도 그대로 보고합니다.
 
 ## 파라미터로 두지 않는 것
 
-- 후보 수, temperature: 늘리면 noise로 accept를 받기 쉬워집니다. 사람이 `config.yaml`에서 정합니다.
+- temperature: 코드에서 0으로 고정합니다 (평가 조건 3).
 - 목표 문장(`loop/prompts/patch.md`): 방향 설정은 사람 몫입니다.
 - accept 문턱, `editable_blocks`, 고정 파일: kernel.
