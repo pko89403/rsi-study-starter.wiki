@@ -38,7 +38,7 @@ def build_prompt(ctx):
     ...
 ```
 
-- 값은 `improver/incumbent.py`의 `IMPROVER = {...}`에 있습니다. 데이터만 있고 실행되지 않습니다 (`literal_eval` + 스키마 검사).
+- 값은 `knobs/incumbent.py`의 `IMPROVER = {...}`에 있습니다. 데이터만 있고 실행되지 않습니다 (`literal_eval` + 스키마 검사).
 - 범위 밖 값, 모르는 이름은 기본값으로 되돌리고 경고를 찍습니다.
 - 주차가 쌓이면 파라미터도 쌓입니다. 3주차 파라미터를 7주차에 다시 조절할 수 있습니다.
 - `ctx.seed`(round 번호)로 오답 표본을 섞습니다. temperature 0에서 같은 patch가 반복되는 것을 막는 장치입니다.
@@ -47,7 +47,7 @@ def build_prompt(ctx):
 
 | 명령 | 하는 일 | 비용 |
 |---|---|---|
-| `make meta-propose` | Improver LLM이 파라미터 1~2개를 바꾼 수정안을 `improver/challenger.py`에 씁니다. 가설 한 줄을 붙입니다. 가장 오래 안 바꾼 파라미터를 반드시 포함합니다 | LLM 1~3회 |
+| `make meta-propose` | Improver LLM이 파라미터 1~2개를 바꾼 수정안을 `knobs/challenger.py`에 씁니다. 가설 한 줄을 붙입니다. 가장 오래 안 바꾼 파라미터를 반드시 포함합니다 | LLM 1~3회 |
 | `make meta-eval [FILE=...] [N=60] [SEED=0]` | 기존 값 vs 수정안 짝 비교 → 판정 카드 | LLM 약 5,000회, $1~2, 10~15분 |
 | `make meta-adopt [FILE=...] [FORCE=1 REASON="..."]` | 수정안을 incumbent로 채택하고 commit | 없음 |
 
@@ -66,7 +66,7 @@ def build_prompt(ctx):
 ## 판정 카드 예
 
 ```
-meta-eval   challenger=7b95d7d0 (improver/challenger.py)  vs  incumbent=52cedce7
+meta-eval   challenger=7b95d7d0 (knobs/challenger.py)  vs  incumbent=52cedce7
 바꾼 파라미터  {'diagnose_n': 20}
 상황        서로 다른 상황 58개 / parent 4개   Improver 호출 232회
 1단계       같은 patch 12%   유효 patch I/C = 41/44   유효성 악화 p=0.820 [PASS]
@@ -92,7 +92,7 @@ meta-eval   challenger=7b95d7d0 (improver/challenger.py)  vs  incumbent=52cedce7
 
 - `logs/improver_ledger.jsonl`: 모든 제안·판정·채택(FORCE 사유 포함). 결과 표 7번 칸의 근거입니다.
 - `rounds.jsonl`의 `improver_sha`: 그 round가 어느 파라미터 값으로 돌았는지.
-- 8주차: `make meta-eval FILE=improver/v0.py SEED=9000`. `improver/v0.py`는 처음 방법(파라미터 기본값)이고 repo에 들어 있습니다.
+- 8주차: `make meta-eval FILE=knobs/v0.py SEED=9000`. `knobs/v0.py`는 처음 방법(파라미터 기본값)이고 repo에 들어 있습니다.
   v0가 수정안 자리에 들어가므로, `REJECT`면 지금 Improver가 v0보다 낫다는 뜻이고 `KEEP`이면 차이가 없다는 뜻입니다. 차이가 없어도 그대로 보고합니다.
 
 ## 파라미터로 두지 않는 것

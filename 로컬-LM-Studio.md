@@ -64,4 +64,4 @@ IMPROVER_LLM_MODEL=<lms load 출력의 identifier>
 
 - 추론 모델(Qwen3, gpt-oss)은 `config.yaml`의 `improver_max_tokens`를 8192~16384로 올립니다.
 - 메모리: 7B(4.3GB)와 함께 올리므로, 24GB Mac에서는 Improver가 12GB 안팎까지가 현실적입니다.
-- 후보 모델이 `code` 블록 patch를 낼 수 있는지는 `uv run python -m scripts.probe_code_block --n 20 --model <id> --base-url http://localhost:1234/v1`로 잽니다.
+- 후보 모델이 `code` 블록 patch를 낼 수 있는지는 `uv run python -m scripts.operator.probe_code_block --n 20 --model <id> --base-url http://localhost:1234/v1`로 잽니다.
