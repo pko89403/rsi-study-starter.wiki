@@ -51,7 +51,6 @@ LLM_CONCURRENCY=1
 
 ## 실측 (M4, 24GB, MLX 4bit, 병렬 1)
 
-- v0 test: 134/200 (3회 모두 134). 교체 전 데이터 기준이며, 같은 데이터에서 OpenRouter Qwen2.5-7B는 130/200이었습니다.
 - 1 round: 약 3.8분(226초, LLM 호출 22회).
 - Improver가 같은 블록을 반복하다 출력 상한까지 쓰면 그 호출 하나가 몇 분 걸립니다. 그 patch는 parse 실패로 거부됩니다.
 
