@@ -100,3 +100,4 @@ meta-eval   challenger=7b95d7d0 (knobs/challenger.py)  vs  incumbent=52cedce7
 - temperature: 코드에서 0으로 고정합니다 (평가 조건 3).
 - 목표 문장(`loop/prompts/patch.md`): 방향 설정은 사람 몫입니다.
 - accept 문턱, `editable_blocks`, 고정 파일: kernel.
+- 블록·오답 유형 자기 선택(`hooks/on_round_start.py`의 `SELF_SELECT`, `build_prompt.py`의 `TARGET_ERROR_CLASS`): `meta-eval`은 round 시작을 재현하지 않아 효과를 잴 수 없습니다. hook 상수로 둡니다.
