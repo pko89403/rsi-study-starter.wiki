@@ -3,6 +3,8 @@
 설치·실행 방법과 코드 계약(hook 10개, EVOLVE-BLOCK)은 [README](https://github.com/pko89403/rsi-study-starter#readme)에 있습니다.
 이 위키는 스터디 운영과 설계 배경을 다룹니다.
 
+매주 할 일은 코딩 어시스턴트에게 "N주차 시작, method: ..."라고 하면 repo의 `AGENTS.md` 절차대로 진행됩니다. 운영자 작업은 없습니다.
+
 | 페이지 | 내용 |
 |---|---|
 | [주차별 로드맵](주차별-로드맵) | 주차마다 무엇을 여는지, 4주차 `code` 블록(노드 본문·`route`) 예와 실측 |
