@@ -55,7 +55,7 @@ def build_prompt(ctx):
 
 ## `meta-eval`이 하는 일
 
-1. **사전 검사:** 두 버전의 Improver 프롬프트가 모든 상황에서 같으면 `NULL`. hook이 바뀐 파라미터를 읽지 않는 것입니다.
+1. **사전 검사:** 두 버전의 Improver 프롬프트가 모든 상황에서 같으면 `NULL`. `diagnose`·`build_prompt`·`propose`가 바뀐 파라미터를 읽지 않는 것입니다.
 2. **상황 만들기:** 내 archive에서 parent 최대 6개(champion, 실제 patch의 출발점)를 고르고, seed로 오답 표본을 섞어 서로 다른 상황 N개(기본 60)를 만듭니다. 서로 다른 parent가 3개 미만이면 `HOLD`.
 3. **제안:** 상황마다 기존 값과 수정안으로 각각 patch를 받습니다 (진단 + 제안, 사전 검사 포함).
 4. **평가:** 서로 다른 patch만 validation 100문제로 잽니다. 점수는 `rules_v0` 순증. 무효 patch(형식 오류, no-op, guard)는 0점(ITT).
@@ -80,7 +80,7 @@ meta-eval   challenger=7b95d7d0 (knobs/challenger.py)  vs  incumbent=52cedce7
 | `ADOPT-RECOMMENDED` | 수정안이 통계적으로 낫고 유효성도 유지됨 | 채택 권고 |
 | `KEEP` | 차이를 확인할 수 없음. 효과가 작은 수정안에서 자주 나옵니다. 다음 제안은 다른 파라미터를 시도합니다 | 기존 유지. 그래도 채택하려면 `FORCE=1 REASON="..."` |
 | `REJECT` | 수정안이 더 나쁘거나 유효 patch 비율이 떨어짐 | 채택 안 함 |
-| `NULL` | hook이 파라미터를 읽지 않음 | hook에 `ctx.improver` 읽는 줄을 넣는다 |
+| `NULL` | `diagnose`·`build_prompt`·`propose`가 그 파라미터를 읽지 않음 | 이 세 hook에서 `ctx.improver`로 읽거나, 다른 hook의 값이면 상수로 바꾼다 |
 | `COSMETIC` | 두 버전의 patch가 80% 이상 같음 | 파라미터가 실제 동작을 바꾸지 않음 |
 | `MECH-FAIL` | 둘 다 유효 patch를 하나도 못 냄 | hook·프롬프트부터 확인 |
 | `HOLD` | 서로 다른 parent가 3개 미만 | `make round`를 더 돌린 뒤 |
@@ -97,6 +97,7 @@ meta-eval   challenger=7b95d7d0 (knobs/challenger.py)  vs  incumbent=52cedce7
 
 ## 파라미터로 두지 않는 것
 
+- `diagnose`·`build_prompt`·`propose` 밖 hook의 값: `meta-eval`은 이 세 hook만 실행하므로 다른 hook(`review_patch`, `after_screen`, `after_eval`, `select_parent` 등)의 값은 효과를 잴 수 없습니다. hook 안 상수로 둡니다. `KNOBS`로 선언해도 `make meta-propose`가 후보에서 빼고 알려 줍니다.
 - temperature: 코드에서 0으로 고정합니다 (평가 조건 3).
 - 목표 문장(`loop/prompts/patch.md`): 방향 설정은 사람 몫입니다.
 - accept 문턱, `editable_blocks`, 고정 파일: kernel.
